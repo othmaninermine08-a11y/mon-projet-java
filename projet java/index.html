@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dream Travel - Explorez le monde avec nous</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="logo" onclick="navigateTo('accueil')">
+        <i class="fa-solid fa-plane-departure"></i> Dream Travel
+      </div>
+      <div class="mode-switch">
+        <button
+          id="btn-mode-client"
+          class="active"
+          onclick="switchMode('client')"
+        >
+          Espace Client
+        </button>
+        <button id="btn-mode-admin" onclick="switchMode('admin')">
+          Espace Admin
+        </button>
+      </div>
+    </header>
+
+    <main id="client-space">
+      <section id="accueil" class="page active">
+        <div class="hero-banner">
+          <div class="hero-overlay">
+            <h1 class="brand-script">Dream Travel</h1>
+            <p>Explorez le monde avec nous !</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" onclick="navigateTo('connexion')">
+                Se connecter
+              </button>
+              <button class="btn btn-dark" onclick="navigateTo('inscription')">
+                S'inscrire
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="quick-nav-cards">
+          <div class="q-card" onclick="navigateTo('voyages')">
+            <i class="fa-solid fa-plane"></i><span>Voyages</span>
+          </div>
+          <div class="q-card" onclick="navigateTo('destinations')">
+            <i class="fa-solid fa-location-dot"></i><span>Destinations</span>
+          </div>
+          <div class="q-card" onclick="navigateTo('offres')">
+            <i class="fa-solid fa-tag"></i><span>Offres</span>
+          </div>
+          <div class="q-card" onclick="navigateTo('profil')">
+            <i class="fa-solid fa-user"></i><span>Profil</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="connexion" class="page">
+        <div class="auth-card">
+          <div class="auth-icon"><i class="fa-solid fa-plane-up"></i></div>
+          <h2>Connexion</h2>
+          <p class="subtitle">Connectez-vous à votre compte</p>
+          <form onsubmit="handleLogin(event)">
+            <div class="input-group">
+              <i class="fa-solid fa-envelope"></i>
+              <input
+                type="email"
+                placeholder="Email"
+                value="Z07@gmail.com"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <i class="fa-solid fa-lock"></i>
+              <input
+                type="password"
+                placeholder="Mot de passe"
+                value="123456"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Se connecter
+            </button>
+          </form>
+          <div class="auth-links">
+            <a href="#">Mot de passe oublié ?</a>
+            <a href="#" onclick="navigateTo('inscription')">Créer un compte</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="inscription" class="page">
+        <div class="auth-card">
+          <div class="auth-icon"><i class="fa-solid fa-plane-up"></i></div>
+          <h2>Inscription</h2>
+          <p class="subtitle">Créez votre compte</p>
+          <form onsubmit="handleRegister(event)">
+            <div class="input-group">
+              <i class="fa-solid fa-user"></i
+              ><input type="text" placeholder="Nom" required />
+            </div>
+            <div class="input-group">
+              <i class="fa-solid fa-user"></i
+              ><input type="text" placeholder="Prénom" required />
+            </div>
+            <div class="input-group">
+              <i class="fa-solid fa-envelope"></i
+              ><input type="email" placeholder="Email" required />
+            </div>
+            <div class="input-group">
+              <i class="fa-solid fa-lock"></i
+              ><input type="password" placeholder="Mot de passe" required />
+            </div>
+            <div class="input-group">
+              <i class="fa-solid fa-phone"></i
+              ><input type="tel" placeholder="Téléphone" required />
+            </div>
+            <button type="submit" class="btn btn-dark btn-full">
+              Créer un compte
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section id="voyages" class="page">
+        <h2 class="page-title">Nos Voyages</h2>
+        <div class="search-bar">
+          <input
+            type="text"
+            id="search-voyage"
+            placeholder="Rechercher un voyage..."
+            onkeyup="filterVoyages()"
+          />
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div class="cards-grid" id="voyages-container"></div>
+      </section>
+
+      <section id="details-voyage" class="page">
+        <div class="details-card" id="voyage-details-content"></div>
+      </section>
+
+      <section id="destinations" class="page">
+        <h2 class="page-title">Nos Destinations</h2>
+        <div class="destinations-grid">
+          <div class="dest-card">
+            <img
+              src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400"
+              alt="France"
+            /><span>France</span>
+          </div>
+          <div class="dest-card">
+            <img
+              src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=400"
+              alt="Turquie"
+            /><span>Turquie</span>
+          </div>
+          <div class="dest-card">
+            <img
+              src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400"
+              alt="Italie"
+            /><span>Italie</span>
+          </div>
+          <div class="dest-card">
+            <img
+              src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=400"
+              alt="Maroc"
+            /><span>Maroc</span>
+          </div>
+          <div class="dest-card">
+            <img
+              src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=400"
+              alt="Canada"
+            /><span>Canada</span>
+          </div>
+          <div class="dest-card">
+            <img
+              src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400"
+              alt="Thaïlande"
+            /><span>Thaïlande</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="offres" class="page">
+        <div class="promo-banner-header">Offres Spéciales 🎉</div>
+        <div class="promo-card">
+          <div class="promo-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600"
+              alt="Bali"
+            />
+            <span class="badge-discount">-30%</span>
+          </div>
+          <div class="promo-body">
+            <h3>Séjour à Bali</h3>
+            <div class="price-box">
+              <span class="old-price">2500 DT</span>
+              <span class="new-price">1750 DT</span>
+            </div>
+            <p class="promo-date">Jusqu'au : 30/06/2025</p>
+            <button
+              class="btn btn-danger btn-full"
+              onclick="openBooking('Séjour à Bali', 1750, 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400')"
+            >
+              Profiter de l'offre
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="profil" class="page">
+        <h2 class="page-title">Mon Profil</h2>
+        <div class="profile-card">
+          <div class="avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="profile-info">
+            <p><strong>Nom :</strong> Omar</p>
+            <p><strong>Prénom :</strong> Nawi</p>
+            <p><strong>Email :</strong> Z07@gmail.com</p>
+            <p><strong>Téléphone :</strong> 97812169</p>
+          </div>
+          <div class="profile-actions">
+            <button
+              class="btn btn-dark"
+              onclick="alert('Mode édition activé !')"
+            >
+              Modifier
+            </button>
+            <button
+              class="btn btn-light"
+              onclick="alert('Lien de réinitialisation envoyé !')"
+            >
+              Changer mot de passe
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="reservation" class="page">
+        <h2 class="page-title">Réserver un voyage</h2>
+        <div class="booking-card">
+          <div class="booking-summary">
+            <img
+              id="book-img"
+              src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=300"
+              alt="Voyage"
+            />
+            <div>
+              <h3 id="book-title">Rome</h3>
+              <p>Prix : <span id="book-unit-price">1500</span> DT</p>
+            </div>
+          </div>
+          <div class="booking-form">
+            <label>Nombre de personnes :</label>
+            <input
+              type="number"
+              id="book-qty"
+              value="1"
+              min="1"
+              max="10"
+              onchange="updateTotalPrice()"
+            />
+          </div>
+          <div class="total-price-box">
+            Prix total : <strong id="book-total-price">1500</strong> DT
+          </div>
+          <button class="btn btn-dark btn-full" onclick="confirmBooking()">
+            Confirmer la réservation
+          </button>
+        </div>
+      </section>
+
+      <section id="mes-reservations" class="page">
+        <h2 class="page-title">Mes Réservations</h2>
+        <div id="user-bookings-list" class="bookings-list"></div>
+      </section>
+
+      <nav class="bottom-nav">
+        <button onclick="navigateTo('accueil')">
+          <i class="fa-solid fa-house"></i><span>Accueil</span>
+        </button>
+        <button onclick="navigateTo('voyages')">
+          <i class="fa-solid fa-plane"></i><span>Voyages</span>
+        </button>
+        <button onclick="navigateTo('destinations')">
+          <i class="fa-solid fa-location-dot"></i><span>Destinations</span>
+        </button>
+        <button onclick="navigateTo('offres')">
+          <i class="fa-solid fa-percent"></i><span>Offres</span>
+        </button>
+        <button onclick="navigateTo('mes-reservations')">
+          <i class="fa-solid fa-calendar-check"></i><span>Réservations</span>
+        </button>
+        <button onclick="navigateTo('profil')">
+          <i class="fa-solid fa-user"></i><span>Profil</span>
+        </button>
+      </nav>
+    </main>
+
+    <main id="admin-space" style="display: none">
+      <section id="admin-dashboard" class="page active">
+        <h2 class="page-title">Tableau de Bord</h2>
+        <div class="kpi-grid">
+          <div class="kpi-card blue">
+            <i class="fa-solid fa-users"></i>
+            <h3>250</h3>
+            <p>Clients</p>
+          </div>
+          <div class="kpi-card green">
+            <i class="fa-solid fa-plane"></i>
+            <h3>120</h3>
+            <p>Voyages</p>
+          </div>
+          <div class="kpi-card orange">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>480</h3>
+            <p>Réservations</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h4>Statistiques des réservations</h4>
+          <div class="bar-chart">
+            <div class="bar-item">
+              <div class="bar" style="height: 40%"></div>
+              <span>Jan</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar" style="height: 55%"></div>
+              <span>Fév</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar" style="height: 65%"></div>
+              <span>Mar</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar" style="height: 75%"></div>
+              <span>Avr</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar" style="height: 85%"></div>
+              <span>Mai</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar" style="height: 95%"></div>
+              <span>Juin</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-voyages" class="page">
+        <div class="admin-header">
+          <h2>Gestion des Voyages</h2>
+          <button class="btn btn-primary btn-sm" onclick="addAdminVoyage()">
+            + Ajouter un voyage
+          </button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Destination</th>
+              <th>Date</th>
+              <th>Prix</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-voyages-tbody"></tbody>
+        </table>
+      </section>
+
+      <section id="admin-destinations" class="page">
+        <div class="admin-header">
+          <h2>Gestion des Destinations</h2>
+          <button
+            class="btn btn-primary btn-sm"
+            onclick="alert('Formulaire ajout destination')"
+          >
+            + Ajouter une destination
+          </button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Ville</th>
+              <th>Pays</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Paris</td>
+              <td>France</td>
+              <td>Ville romantique</td>
+              <td>
+                <i class="fa-solid fa-pen edit-icon"></i>
+                <i class="fa-solid fa-trash del-icon"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>Rome</td>
+              <td>Italie</td>
+              <td>Ville historique</td>
+              <td>
+                <i class="fa-solid fa-pen edit-icon"></i>
+                <i class="fa-solid fa-trash del-icon"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>Tokyo</td>
+              <td>Japon</td>
+              <td>Ville moderne</td>
+              <td>
+                <i class="fa-solid fa-pen edit-icon"></i>
+                <i class="fa-solid fa-trash del-icon"></i>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="admin-clients" class="page">
+        <h2 class="page-title">Gestion des Clients</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Othmani</td>
+              <td>Nermine</td>
+              <td>nermine@gmail.com</td>
+              <td>
+                <i class="fa-solid fa-pen edit-icon"></i>
+                <i class="fa-solid fa-trash del-icon"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>Nawi</td>
+              <td>Omar</td>
+              <td>omar@gmail.com</td>
+              <td>
+                <i class="fa-solid fa-pen edit-icon"></i>
+                <i class="fa-solid fa-trash del-icon"></i>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="admin-reservations" class="page">
+        <h2 class="page-title">Gestion des Réservations</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Voyage</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nermine</td>
+              <td>Paris</td>
+              <td><span class="status confirmed">Confirmé</span></td>
+              <td>
+                <i class="fa-solid fa-check edit-icon"></i>
+                <i class="fa-solid fa-xmark del-icon"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>Omar</td>
+              <td>Istanbul</td>
+              <td><span class="status pending">En attente</span></td>
+              <td>
+                <i class="fa-solid fa-check edit-icon"></i>
+                <i class="fa-solid fa-xmark del-icon"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>Ali</td>
+              <td>Dubai</td>
+              <td><span class="status cancelled">Annulée</span></td>
+              <td>
+                <i class="fa-solid fa-check edit-icon"></i>
+                <i class="fa-solid fa-xmark del-icon"></i>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="admin-offres" class="page">
+        <div class="admin-header">
+          <h2>Gestion des Offres Spéciales</h2>
+          <button
+            class="btn btn-primary btn-sm"
+            onclick="alert('Formulaire ajout offre')"
+          >
+            + Ajouter une offre
+          </button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Réduction</th>
+              <th>Date début</th>
+              <th>Date fin</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Promo Été</td>
+              <td>-30%</td>
+              <td>01/07/2025</td>
+              <td>31/07/2025</td>
+              <td>
+                <i class="fa-solid fa-pen edit-icon"></i>
+                <i class="fa-solid fa-trash del-icon"></i>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <nav class="bottom-nav admin-nav">
+        <button onclick="navigateAdmin('admin-dashboard')">
+          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+        </button>
+        <button onclick="navigateAdmin('admin-voyages')">
+          <i class="fa-solid fa-plane"></i><span>Voyages</span>
+        </button>
+        <button onclick="navigateAdmin('admin-destinations')">
+          <i class="fa-solid fa-map"></i><span>Destinations</span>
+        </button>
+        <button onclick="navigateAdmin('admin-clients')">
+          <i class="fa-solid fa-users"></i><span>Clients</span>
+        </button>
+        <button onclick="navigateAdmin('admin-reservations')">
+          <i class="fa-solid fa-list-check"></i><span>Résa</span>
+        </button>
+        <button onclick="navigateAdmin('admin-offres')">
+          <i class="fa-solid fa-tags"></i><span>Offres</span>
+        </button>
+      </nav>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
